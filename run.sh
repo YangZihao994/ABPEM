@@ -1,0 +1,66 @@
+python run_fg.py \
+  --dataset ks50 \
+  --json-root ./json_csv_files/ks50 \
+  --label-csv ./json_csv_files/class_labels_indices_ks50.csv \
+  --pretrain_path /202221632972/yzh/Code/READ/pretrained_model/cav_mae_ks50.pth \
+  --flow-ckpt ./flow_ckpt/flow_bundle_epoch10.pth \
+  --gpu 0 \
+  --tta-method FG_ABPEM \
+  --corruption-modality video \
+  --severity-start 5 \
+  --severity-end 5 \
+  --batch-size 32 \
+  --lr 1e-4 \
+  --ent-weight 1.0 \
+  --bal-weight 1.0 \
+  --attn-weight 1.0 \
+  --fg-conf-thresh 0.55 \
+  --fg-pem-gap-low 0.15 \
+  --fg-pem-gap-high 0.60 \
+  --fg-min-attn-gate 0.25 \
+  --fg-attn-reliability-power 1.0 \
+  --fg-debug
+
+python run_fg.py \
+  --dataset ks50 \
+  --json-root ./json_csv_files/ks50 \
+  --label-csv ./json_csv_files/class_labels_indices_ks50.csv \
+  --pretrain_path /202221632972/yzh/Code/READ/pretrained_model/cav_mae_ks50.pth \
+  --flow-ckpt ./flow_ckpt/flow_bundle_epoch10.pth \
+  --gpu 0 \
+  --tta-method FG_ABPEM \
+  --corruption-modality video \
+  --severity-start 5 \
+  --severity-end 5 \
+  --batch-size 8 \
+  --lr 1e-4 \
+  --ent-weight 1.0 \
+  --bal-weight 1.0 \
+  --attn-weight 1.0 \
+  --fg-flow-attn-mix 1.0 \
+  --fg-attn-reliability-power 1.0 \
+  --fg-debug 
+
+python run_fg.py \
+  --dataset 'ks50' \
+  --json-root './json_csv_files/ks50' \
+  --label-csv './json_csv_files/class_labels_indices_ks50.csv' \
+  --pretrain_path '/202221632972/yzh/Code/READ/pretrained_model/cav_mae_ks50.pth' \
+  --flow-ckpt './flow_ckpt/flow_bundle_epoch10.pth' \
+  --gpu 0 \
+  --tta-method 'FG_ABPEM' \
+  --corruption-modality 'video' \
+  --severity-start 5 \
+  --severity-end 5 \
+  --batch-size 8 \
+  --lr 1e-4 \
+  --use-cache \
+  --cache-size 32 \
+  --ent-weight 1.0 \
+  --bal-weight 1.0 \
+  --attn-weight 1.0 \
+  --prime-ent-k 8 \
+  --fix-loss-bal \
+  --fg-flow-attn-mix 0.3 \
+  --fg-attn-reliability-power 1.0 \
+  --fg-debug
